@@ -1,0 +1,112 @@
+
+/* Grundinställningar */
+
+body {
+    background-color: #090f19;
+    color: #e1eaf5;
+    min-height: 100vh;
+}
+
+
+/* Header */
+
+header {
+    background-color: #111d2b;
+    border-bottom: 1px solid #33475e;
+}
+
+header h1 {
+    letter-spacing: 8px;
+    font-weight: bold;
+}
+
+.classification {
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+
+/* Cards */
+
+.card {
+    background-color: #111d2b;
+    border: 1px solid #33475e;
+}
+
+.alien-card {
+    border-left-width: 5px;
+    overflow-wrap: anywhere;
+}
+
+.alien-card p {
+    margin-bottom: 8px;
+}
+
+
+/* Hotnivå 1 - Low */
+
+.threat-1 {
+    --threat-color: #69d6a4;
+}
+
+
+/* Hotnivå 2 - Medium */
+
+.threat-2 {
+    --threat-color: #e7cb66;
+}
+
+
+/* Hotnivå 3 - High */
+
+.threat-3 {
+    --threat-color: #f29a55;
+}
+
+
+/* Hotnivå 4 - Critical */
+
+.threat-4 {
+    --threat-color: #f16c73;
+}
+
+
+/* Dynamiska färger */
+
+.alien-card {
+    border-left-color: var(--threat-color);
+}
+
+.alien-card .threat-label {
+    color: var(--threat-color);
+    font-weight: bold;
+}
+
+.alien-card .progress-bar {
+    background-color: var(--threat-color);
+}
+
+
+/* Progress bar */
+
+.progress {
+    height: 8px;
+    background-color: #293647;
+}
+
+
+/* Formulär */
+
+.form-control,
+.form-select {
+    background-color: #090f19;
+    border-color: #33475e;
+}
+
+
+/* Footer */
+
+footer {
+    border-top: 1px solid #33475e;
+    letter-spacing: 2px;
+}
