@@ -1,7 +1,6 @@
 const url = "http://localhost:3000/aliens";
 
 const form = document.getElementById("alienForm");
-
 const alienList = document.getElementById("alienList");
 
 window.addEventListener("load", fetchData);
@@ -55,16 +54,6 @@ function setCurrentAlien(id) {
       document.getElementById("origin").value = alien.origin;
       document.getElementById("threatLevel").value = alien.threatLevel;
       document.getElementById("status").value = alien.status;
-    });
-}
-
-// tar bort en alien
-function deleteAlien(id) {
-  fetch(url + "/" + id, { method: "DELETE" })
-    .then((result) => result.json())
-    .then((data) => {
-      showMessage(data.message);
-      fetchData();
     });
 }
 
