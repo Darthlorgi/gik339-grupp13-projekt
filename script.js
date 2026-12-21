@@ -99,3 +99,9 @@ function deleteAlien(id) {
     })
     .catch(() => showMessage("Could not reach server."));
 }
+
+// visar meddelanderutan
+function showMessage(text) {
+  document.getElementById("toastText").innerText = text;
+  bootstrap.Toast.getOrCreateInstance(document.getElementById("toast")).show();
+}
