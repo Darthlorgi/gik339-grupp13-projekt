@@ -1,3 +1,50 @@
+const url = "http://localhost:3000/aliens";
+
+const form = document.getElementById("alienForm");
+
+const alienList = document.getElementById("alienList");
+
+window.addEventListener("load", fetchData);
+form.addEventListener("submit", handleSubmit);
+
+// hämtar alla aliens och visar dem
+function fetchData() {
+  fetch(url)
+    .then((result) => result.json())
+    .then((aliens) => {
+      alienList.innerHTML = "";
+
+      aliens.forEach((alien) => {
+        // färgen/hotnivå
+        let color = "success";
+        if (alien.threatLevel == 2) {
+          color = "info";
+        } else if (alien.threatLevel == 3) {
+          color = "warning";
+        } else if (alien.threatLevel == 4) {
+          color = "danger";
+        }
+
+        alienList.innerHTML += `
+          <div class="col-sm-6 mb-3">
+            <div class="card border-${color} border-2">
+              <div class="card-body">
+                <h5>${alien.name}</h5>
+                <span class="badge text-bg-${color}">Threat level ${alien.threatLevel}</span>
+                <p class="mt-2">Origin: ${alien.origin}<br>Status: ${alien.status}</p>
+                <button class="btn btn-sm btn-secondary" onclick="setCurrentAlien(${alien.id})">Edit</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteAlien(${alien.id})">Delete</button>
+              </div>
+            </div>
+          </div>`;
+      });
+
+      if (aliens.length == 0) {
+        alienList.innerHTML = "<p>No extraterrestrial activity detected.</p>";
+      }
+    });
+}
+
 // fyller formuläret med en alien som ska ändras
 function setCurrentAlien(id) {
   fetch(url + "/" + id)
