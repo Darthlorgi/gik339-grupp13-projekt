@@ -20,3 +20,46 @@ function deleteAlien(id) {
       fetchData();
     });
 }
+
+// skapar ny alien och/eller uppdaterar
+function handleSubmit(e) {
+  e.preventDefault();
+
+  const alien = {
+    name: document.getElementById("name").value.trim(),
+    origin: document.getElementById("origin").value.trim(),
+    threatLevel: document.getElementById("threatLevel").value,
+    status: document.getElementById("status").value,
+  };
+
+  const id = document.getElementById("id").value;
+  const endpoint = id ? `${url}/${id}` : url;
+  const method = id ? "PUT" : "POST";
+
+  fetch(endpoint, {
+    method: method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(alien),
+  })
+    .then(async (result) => {
+      const data = await result.json();
+      showMessage(data.message);
+      if (result.ok) {
+        clearForm();
+        fetchData();
+      }
+    })
+    .catch(() => showMessage("Could not reach server."));
+}
+
+function deleteAlien(id) {
+  fetch(`${url}/${id}`, { method: "DELETE" })
+    .then(async (result) => {
+      const data = await result.json();
+      showMessage(data.message);
+      if (result.ok) {
+        fetchData();
+      }
+    })
+    .catch(() => showMessage("Could not reach server."));
+}
