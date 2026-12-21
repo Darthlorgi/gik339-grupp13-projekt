@@ -10,3 +10,13 @@ function setCurrentAlien(id) {
       document.getElementById("status").value = alien.status;
     });
 }
+
+// tar bort en alien
+function deleteAlien(id) {
+  fetch(url + "/" + id, { method: "DELETE" })
+    .then((result) => result.json())
+    .then((data) => {
+      showMessage(data.message);
+      fetchData();
+    });
+}
