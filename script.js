@@ -29,17 +29,17 @@ function fetchData() {
             <div class="card border-${color} border-2">
               <div class="card-body">
                 <h5>${alien.name}</h5>
-                <span class="badge text-bg-${color}">Threat level ${alien.threatLevel}</span>
-                <p class="mt-2">Origin: ${alien.origin}<br>Status: ${alien.status}</p>
-                <button class="btn btn-sm btn-secondary" onclick="setCurrentAlien(${alien.id})">Edit</button>
-                <button class="btn btn-sm btn-danger" onclick="deleteAlien(${alien.id})">Delete</button>
+                <span class="badge text-bg-${color}">Hotnivå ${alien.threatLevel}</span>
+                <p class="mt-2">Ursprung: ${alien.origin}<br>Status: ${alien.status}</p>
+                <button class="btn btn-sm btn-secondary" onclick="setCurrentAlien(${alien.id})">Ändra</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteAlien(${alien.id})">Ta bort</button>
               </div>
             </div>
           </div>`;
       });
 
       if (aliens.length == 0) {
-        alienList.innerHTML = "<p>No extraterrestrial activity detected.</p>";
+        alienList.innerHTML = "<p>Inga registrerade utomjordingar</p>";
       }
     });
 }
