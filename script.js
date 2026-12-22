@@ -60,7 +60,6 @@ function setCurrentAlien(id) {
 // skapar ny alien och/eller uppdaterar
 function handleSubmit(e) {
   e.preventDefault();
-
   const alien = {
     name: document.getElementById("name").value.trim(),
     origin: document.getElementById("origin").value.trim(),
@@ -81,7 +80,10 @@ function handleSubmit(e) {
       const data = await result.json();
       showMessage(data.message);
       if (result.ok) {
-        clearForm();
+        form.reset(); // Tömmer formuläret efter att ha skickat in det
+        // Behövs för att tömma rutan för ID som inte syns för användaren,
+        // den töms inte vid clear form
+        document.getElementById("id").value = "";
         fetchData();
       }
     })
@@ -95,6 +97,7 @@ function deleteAlien(id) {
       showMessage(data.message);
       if (result.ok) {
         fetchData();
+        console.log(data);
       }
     })
     .catch(() => showMessage("Could not reach server."));
@@ -102,6 +105,7 @@ function deleteAlien(id) {
 
 // visar meddelanderutan
 function showMessage(text) {
+  console.log("showMessage körs med texten:", text);
   document.getElementById("toastText").innerText = text;
   bootstrap.Toast.getOrCreateInstance(document.getElementById("toast")).show();
 }
