@@ -83,7 +83,7 @@ server.get("/aliens/:id", (req, res) => {
 
   // Lite samma som DELETE men vi returnerar alien isället för ett meddelande
   if (alien) {
-    res.status(200).json(alien);
+    return res.status(200).json(alien);
   }
 
   res
